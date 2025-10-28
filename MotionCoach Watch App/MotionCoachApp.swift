@@ -4,14 +4,19 @@
 //
 //  Created by Weeraphot Bumbaugh on 10/21/25.
 //
-
 import SwiftUI
 
 @main
-struct MotionCoach_Watch_AppApp: App {
+struct MotionCoachApp: App {
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var vm = MotionVM()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MotionView()
+                .environmentObject(vm)
+                .onChange(of: phase) { _, newPhase in
+                    if newPhase == .background { vm.stop() }
+                }
         }
     }
 }
